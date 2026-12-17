@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#eaf0e5">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; object-src 'none'; base-uri 'none'">
+  <title>Seedlings</title>
+  <link rel="icon" href="./icon.png">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <main id="menu">
+    <header><strong class="wordmark">☘ seedlings</strong><button data-help aria-label="How to play">?</button></header>
+    <div class="home">
+      <section class="intro">
+        <h1>Make a little<br>land grab.</h1>
+        <p>Wander out, leave a trail, and loop back home to claim a patch of the island.</p>
+        <div id="picker" class="picker" role="group" aria-label="Choose a character"></div>
+        <p id="selection" aria-live="polite"></p>
+        <button id="create">Import a character</button>
+        <input id="image" type="file" accept="image/*" hidden>
+        <button id="play" class="primary">Let’s grow <span aria-hidden="true">→</span></button>
+        <p class="fine" id="best"></p>
+      </section>
+      <section class="preview" aria-hidden="true">
+        <div class="island">
+          <div class="patch rival">🍊</div>
+          <div id="previewPatch" class="patch player"><span>♛</span><img id="previewFruit" alt=""></div>
+          <div class="patch rival blue">🫐</div>
+          <span class="seed one">❧</span><span class="seed two">❧</span><span class="seed three">❧</span>
+        </div>
+      </section>
+    </div>
+  </main>
+  <section id="game" hidden>
+    <canvas id="board" aria-label="Island playfield. Touch a destination to move your character there."></canvas>
+    <div class="hud">
+      <div class="scorecard">
+        <div class="round"><strong id="level"></strong><strong id="clock">1:00</strong></div>
+        <div id="scores"></div>
+        <progress id="claimed" value="0" max="1" aria-label="Island claimed"></progress>
+      </div>
+      <div class="actions"><button data-help aria-label="How to play">?</button><button id="pause" aria-label="Pause game">Ⅱ</button></div>
+    </div>
+    <div class="ground">
+      <p id="status" aria-live="polite"></p>
+      <div class="controls">
+        <div id="joystick" role="group" aria-label="Analog movement joystick"><div id="knob"></div></div>
+        <button id="toggleStick">Hide joystick</button>
+      </div>
+    </div>
+  </section>
+  <dialog id="paused">
+    <h2>A little breather</h2>
+    <label><input id="sound" type="checkbox"> Sound effects</label>
+    <label id="hapticRow" hidden><input id="haptics" type="checkbox"> Gentle haptics</label>
+    <button id="resume" class="primary">Back to growing</button>
+    <button id="restart">Start this island over</button>
+    <button data-menu>Back to the garden</button>
+  </dialog>
+  <dialog id="help">
+    <h2>How to play</h2>
+    <ul>
+      <li>Touch and hold a destination on the island, drag the joystick, or use the arrow keys.</li>
+      <li>Leave your patch and loop back home to claim the enclosed land.</li>
+      <li>Cross a rival’s exposed trail to send them home. Protect your own trail.</li>
+      <li>Claim the most land in 60 seconds. A fully claimed island ends the round early.</li>
+    </ul>
+    <button id="closeHelp" class="primary">Got it</button>
+  </dialog>
+  <dialog id="results">
+    <span class="result-crown" aria-hidden="true">♛</span>
+    <h2 id="winner"></h2>
+    <p id="result"></p>
+    <ol id="ranking"></ol>
+    <button id="next" class="primary">A fresh island →</button>
+    <button data-menu>Back to the garden</button>
+  </dialog>
+  <dialog id="character">
+    <h2>Custom character</h2>
+    <img id="importPreview" alt="Pixel sprite preview">
+    <label>Name <input id="characterName" maxlength="30"></label>
+    <label>Territory color <input id="characterColor" type="color"></label>
+    <button id="useCharacter" class="primary">Use character</button>
+    <button id="cancelCharacter">Cancel</button>
+  </dialog>
+  <p id="notice" role="status" hidden></p>
+  <noscript>Enable JavaScript to play Seedlings.</noscript>
+</body>
+</html>
